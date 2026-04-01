@@ -1,28 +1,19 @@
-# Tic-Tac-Toe — FastAPI + React
+# testing_mcp_calculator
 
-A full-stack Tic-Tac-Toe web app with a FastAPI backend and React JSX frontend.
+Full-stack calculator — FastAPI backend + React (Vite) frontend, containerized with Docker.
+
+## Endpoints
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | /add | a + b |
+| POST | /subtract | a - b |
+| POST | /multiply | a × b |
+| POST | /divide | a ÷ b (zero-check) |
+| GET | /health | liveness probe |
 
 ## Run locally
-
 ```bash
-pip install -r requirements.txt
-uvicorn backend.backend:app --reload --port 8000
+docker-compose up --build
 ```
-
-Open http://localhost:8000
-
-## Docker
-
-```bash
-docker build -t tictactoe .
-docker run -p 8000:8000 tictactoe
-```
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/` | Health check |
-| GET | `/state` | Current game state |
-| POST | `/move` | Make a move `{"index": 0-8}` |
-| POST | `/start` | Reset the game |
+Frontend → http://localhost  
+API docs → http://localhost:8000/docs
